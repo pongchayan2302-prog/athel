@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athel — AI Stock Research</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo"><span class="accent">A</span>thel <span class="sub">AI Stock Research</span></div>
+    <div class="status"><div class="dot" id="dot"></div><span id="status-text">Ready</span></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('research')">Research</div>
+    <div class="tab" onclick="switchTab('portfolio')">Portfolio</div>
+    <div class="tab" onclick="switchTab('watchlist')">Watchlist</div>
+    <div class="tab" onclick="switchTab('setup')">Setup</div>
+  </div>
+  <div class="content">
+
+    <!-- SETUP TAB -->
+    <div id="tab-setup" class="tab-content" style="display:none">
+      <div class="card">
+        <div class="section-label">API Keys</div>
+        <div class="input-row">
+          <input type="password" id="finnhub-key" placeholder="Finnhub API Key (real-time prices)" />
+          <button class="btn btn-primary btn-sm" onclick="saveKeys()">Save</button>
+        </div>
+        <div class="input-row">
+          <input type="password" id="groq-key" placeholder="Groq API Key (free AI analysis)" />
+        </div>
+        <div id="key-saved" class="saved-note" style="display:none">✓ Keys saved</div>
+      </div>
+      <div class="card">
+        <div class="section-label">How to get keys</div>
+        <div class="guide">
+          <b>Finnhub (free prices)</b><br>
+          1. Go to finnhub.io<br>
+          2. Click "Get free API key"<br>
+          3. Sign up → copy key above<br><br>
+          <b>Groq (free AI)</b><br>
+          1. Go to console.groq.com<br>
+          2. Login with Google<br>
+          3. Create API Key → copy above
+        </div>
+      </div>
+    </div>
+
+    <!-- RESEARCH TAB -->
+    <div id="tab-research" class="tab-content">
+      <div class="card">
+        <div class="section-label">Search & Analyze Any Stock</div>
+        <div class="input-row">
+          <input type="text" id="research-input" placeholder="Enter ticker e.g. NVDA, TSLA, AAPL..." onkeydown="if(event.key==='Enter')addResearchStock()" />
+          <button class="btn btn-primary" onclick="addResearchStock()">Add</button>
+        </div>
+        <div class="tags" id="research-tags"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="loadPortfolioToResearch()">Load My Portfolio</button>
+          <button class="btn btn-sm" onclick="loadWatchlistToResearch()">Load My Watchlist</button>
+          <button class="btn btn-sm" onclick="clearResearch()">Clear</button>
+        </div>
+      </div>
+      <div id="research-grid" class="stocks-grid"></div>
+      <div id="research-ai" class="card" style="display:none">
+        <div class="card-header">
+          <span class="card-title">AI Athel Analysis</span>
+          <button class="btn btn-primary btn-sm" onclick="runResearchAnalysis()">Analyze All ↗</button>
+        </div>
+        <div id="research-output" class="ai-body"></div>
+      </div>
+      <div id="empty-research" class="empty-state">
+        <div class="empty-icon">📊</div>
+        Add stocks above to start analyzing
+      </div>
+    </div>
+
+    <!-- PORTFOLIO TAB -->
+    <div id="tab-portfolio" class="tab-content" style="display:none">
+      <div class="card">
+        <div class="section-label">My Portfolio — 13 Holdings</div>
+        <div id="portfolio-grid" class="stocks-grid"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="runPortfolioReport()">🤖 Run Full Athel Report</button>
+      </div>
+      <div id="portfolio-ai" class="card" style="display:none">
+        <div class="card-header">
+          <span class="card-title">⚡ Athel Portfolio Report</span>
+        </div>
+        <div id="portfolio-output" class="ai-body"></div>
+      </div>
+    </div>
+
+    <!-- WATCHLIST TAB -->
+    <div id="tab-watchlist" class="tab-content" style="display:none">
+      <div class="card">
+        <div class="section-label">My Watchlist — 30 Stocks</div>
+        <div id="watchlist-grid" class="stocks-grid"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="runWatchlistReport()">🤖 Athel: Analyze Watchlist</button>
+      </div>
+      <div id="watchlist-ai" class="card" style="display:none">
+        <div class="card-header">
+          <span class="card-title">⚡ Athel Watchlist Report</span>
+        </div>
+        <div id="watchlist-output" class="ai-body"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
